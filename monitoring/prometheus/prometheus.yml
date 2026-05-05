@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 5s
+
+rule_files:
+  - "alert-rules.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - "alertmanager:9093"
+
+scrape_configs:
+  - job_name: "monitoring-app"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["monitoring-app:8000"]
+
+  - job_name: "cadvisor"
+    static_configs:
+      - targets: ["cadvisor:8080"]    
